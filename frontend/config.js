@@ -1,0 +1,5 @@
+window.CONFIG = {
+  "chainId": 11155111,
+  "token": "0x58e665486C5cE1a18F217b0C99356C42afde0F08",
+  "nft": "0xC10BfA3C91D103aDf89ff8167e420EA6ca9c2C89"
+};

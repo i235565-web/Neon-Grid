@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NEON GRID</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <canvas id="rain"></canvas>
+  <div class="scan"></div>
+
+  <header>
+    <h1 class="glitch" data-text="NEON GRID">NEON GRID</h1>
+    <button id="connect" class="btn">CONNECT WALLET</button>
+  </header>
+
+  <main>
+    <section class="panel wide">
+      <h2>// STATUS</h2>
+      <div class="stats">
+        <div><span class="label">OPERATOR</span><span id="account">DISCONNECTED</span></div>
+        <div><span class="label">NETWORK</span><span id="network">-</span></div>
+        <div><span class="label">BALANCE</span><span id="balance" class="big">0 NEON</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>// CREDIT FAUCET</h2>
+      <p class="hint">Claim 100 NEON every hour.</p>
+      <button id="claim" class="btn">CLAIM 100 NEON</button>
+      <p id="cooldown" class="hint"></p>
+    </section>
+
+    <section class="panel">
+      <h2>// TRANSFER</h2>
+      <input id="to" placeholder="0x recipient address" autocomplete="off">
+      <input id="amount" type="number" min="0" step="any" placeholder="Amount in NEON">
+      <button id="send" class="btn">SEND NEON</button>
+    </section>
+
+    <section class="panel wide">
+      <h2>// RECRUIT OPERATIVES</h2>
+      <div class="cards" id="shop"></div>
+    </section>
+
+    <section class="panel wide">
+      <h2>// YOUR OPERATIVES</h2>
+      <div class="cards" id="vault"><p class="hint">Connect your wallet to see your NFTs.</p></div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

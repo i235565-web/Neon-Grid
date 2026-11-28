@@ -1,0 +1,173 @@
+:root {
+  --bg: #05020f;
+  --cyan: #00f0ff;
+  --pink: #ff2bd6;
+  --yellow: #f5ff00;
+  --panel: rgba(12, 6, 30, 0.82);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: #d9f7ff;
+  font-family: "Share Tech Mono", monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#rain { position: fixed; inset: 0; z-index: -2; opacity: 0.35; }
+
+.scan {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px);
+  animation: flicker 4s infinite;
+}
+
+@keyframes flicker { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } 52% { opacity: 0.6; } }
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px 5vw;
+  border-bottom: 1px solid var(--cyan);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.glitch {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  color: var(--cyan);
+  text-shadow: 0 0 12px var(--cyan);
+  position: relative;
+  letter-spacing: 4px;
+}
+
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+}
+
+.glitch::before { color: var(--pink); animation: g1 2.4s infinite linear alternate-reverse; clip-path: inset(0 0 55% 0); }
+.glitch::after { color: var(--yellow); animation: g2 3s infinite linear alternate-reverse; clip-path: inset(55% 0 0 0); }
+
+@keyframes g1 { 0% { transform: translate(0); } 20% { transform: translate(-3px, 1px); } 40% { transform: translate(3px, -1px); } 60%, 100% { transform: translate(0); } }
+@keyframes g2 { 0% { transform: translate(0); } 25% { transform: translate(3px, 1px); } 50% { transform: translate(-3px, -1px); } 75%, 100% { transform: translate(0); } }
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  padding: 32px 5vw 80px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--pink);
+  box-shadow: 0 0 18px rgba(255, 43, 214, 0.25), inset 0 0 18px rgba(255, 43, 214, 0.08);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel.wide { grid-column: 1 / -1; }
+
+h2 {
+  font-family: "Orbitron", sans-serif;
+  font-size: 1rem;
+  color: var(--pink);
+  letter-spacing: 2px;
+}
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.stats div { display: flex; flex-direction: column; gap: 4px; word-break: break-all; }
+.label { color: var(--cyan); font-size: 0.75rem; letter-spacing: 2px; }
+.big { font-family: "Orbitron", sans-serif; font-size: 1.6rem; color: var(--yellow); text-shadow: 0 0 10px var(--yellow); }
+.hint { color: #8aa; font-size: 0.85rem; }
+
+input {
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--cyan);
+  color: var(--cyan);
+  padding: 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+input:focus { box-shadow: 0 0 12px var(--cyan); }
+
+.btn {
+  background: transparent;
+  border: 2px solid var(--cyan);
+  color: var(--cyan);
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: 0.2s;
+  text-shadow: 0 0 6px var(--cyan);
+}
+
+.btn:hover:not(:disabled) { background: var(--cyan); color: var(--bg); box-shadow: 0 0 22px var(--cyan); text-shadow: none; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+
+.card {
+  border: 2px solid var(--c, var(--cyan));
+  box-shadow: 0 0 16px var(--c, var(--cyan));
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  transition: transform 0.2s;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.card:hover { transform: translateY(-6px); }
+.card h3 { font-family: "Orbitron", sans-serif; color: var(--c); text-shadow: 0 0 8px var(--c); }
+.card .price { color: var(--yellow); font-size: 1.2rem; }
+.card img { width: 100%; border: 1px solid var(--c, var(--cyan)); }
+.card .btn { border-color: var(--c); color: var(--c); text-shadow: none; }
+.card .btn:hover:not(:disabled) { background: var(--c); color: var(--bg); box-shadow: 0 0 22px var(--c); }
+
+#toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 20;
+  max-width: 340px;
+  padding: 14px 18px;
+  border: 1px solid var(--cyan);
+  background: rgba(5, 2, 15, 0.95);
+  color: var(--cyan);
+  box-shadow: 0 0 18px var(--cyan);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 0.3s;
+  pointer-events: none;
+  word-break: break-word;
+}
+
+#toast.show { opacity: 1; transform: translateY(0); }
+#toast.bad { border-color: var(--pink); color: var(--pink); box-shadow: 0 0 18px var(--pink); }
+
+@media (max-width: 600px) {
+  header { justify-content: center; text-align: center; }
+}
+#vault .card { max-width: 280px; }
